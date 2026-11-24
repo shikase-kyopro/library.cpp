@@ -12,7 +12,7 @@ int main() {
         long long a;
         scanf("%lld", &a);
         std::vector<long long> ps;
-        for (auto [p, cnt] : factorize(a)) {
+        for (auto [p, cnt] : factorize_fast(a)) {
             for (int i = 0; i < cnt; i++) ps.push_back(p);
         }
         printf("%d", (int)ps.size());

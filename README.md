@@ -22,6 +22,7 @@ library.cpp/
 │   ├── modint.hpp            静的 modint（998244353 / 1000000007）
 │   ├── combination.hpp       二項係数（nCr / nPr / nHr）
 │   ├── prime.hpp             篩・素因数分解・約数列挙・素数判定
+│   │                         （+ Miller-Rabin / Pollard's rho の高速版）
 │   └── ext_gcd.hpp           拡張ユークリッド・mod 逆元・CRT
 ├── util/
 │   └── compress.hpp          座標圧縮
