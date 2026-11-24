@@ -1,0 +1,11 @@
+# compiled binaries
+a.out
+smoke
+*.o
+*.out
+*.exe
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store
