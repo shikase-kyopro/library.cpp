@@ -15,10 +15,12 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          # oj-verify 5.6.0 は pkg_resources に依存しており、Python 3.12+ だと
+          # 起動時に ModuleNotFoundError になるため 3.11 に固定する。
+          python-version: "3.11"
 
       - name: Install dependencies
-        run: pip3 install online-judge-verify-helper
+        run: pip3 install setuptools online-judge-verify-helper
 
       - name: Run tests
         env:
@@ -38,10 +40,10 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.11"
 
       - name: Install dependencies
-        run: pip3 install online-judge-verify-helper
+        run: pip3 install setuptools online-judge-verify-helper
 
       - name: Build documentation
         env:
