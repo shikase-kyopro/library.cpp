@@ -9,3 +9,8 @@ smoke
 .vscode/
 .idea/
 .DS_Store
+
+# online-judge-verify-helper
+.verify-helper/cache/
+.verify-helper/timestamps.local.json
+.verify-helper/markdown/
