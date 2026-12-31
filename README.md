@@ -123,6 +123,16 @@ oj-verify all        # 全 .test.cpp を verify
 oj-verify run test/union_find.test.cpp   # 個別
 ```
 
+#### 自動生成ドキュメント
+
+verify 結果付きのドキュメントを GitHub Pages に公開します。
+
+- 公開先: <https://shikase-kyopro.github.io/library.cpp/>
+- 原稿設定: `.verify-helper/docs/`
+- ビルド・デプロイ: `.github/workflows/verify.yml`
+
+GitHub Pages の Source には **GitHub Actions** を使用します。`gh-pages` ブランチや Personal Access Token は不要です。
+
 #### verify 一覧
 
 | ライブラリ | verify 問題 |
