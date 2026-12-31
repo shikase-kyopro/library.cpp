@@ -1,0 +1,9 @@
+title: shikase-kyopro/library.cpp
+description: AtCoder 向け C++20 競技プログラミングライブラリ
+lang: ja-JP
+url: https://shikase-kyopro.github.io
+baseurl: /library.cpp
+repository: shikase-kyopro/library.cpp
+show_downloads: false
+exclude:
+  - test/smoke_test.cpp

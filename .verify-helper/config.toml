@@ -1,0 +1,6 @@
+# online-judge-verify-helper (oj-verify) 設定
+# C++20 でコンパイルするよう指定する。
+
+[[languages.cpp.environments]]
+CXX = "g++"
+CXXFLAGS = ["-std=c++20", "-O2", "-Wall", "-Wextra", "-Wno-unused-result", "-I", "."]

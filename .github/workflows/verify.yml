@@ -1,0 +1,88 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      # oj-verify が検証結果を timestamps.remote.json に記録するために必要。
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          # oj-verify 5.6.0 は pkg_resources に依存するため 3.11 に固定する。
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip3 install setuptools online-judge-verify-helper
+
+      - name: Run tests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: oj-verify all
+
+  docs:
+    name: Build Pages documentation
+    needs: verify
+    # PR ではビルドまで検証する。push / 手動実行ではデフォルトブランチだけを公開対象にする。
+    if: >-
+      github.event_name == 'pull_request' ||
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip3 install setuptools online-judge-verify-helper
+
+      - name: Generate documentation
+        # `oj-verify docs` は非デフォルトブランチ上で生成をスキップするため、
+        # ドキュメント生成モジュールを直接呼び出す。
+        run: >-
+          python3 -c
+          'from onlinejudge_verify.documentation.main import main; main()'
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./.verify-helper/markdown
+          destination: ./_site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    name: Deploy GitHub Pages
+    needs: docs
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

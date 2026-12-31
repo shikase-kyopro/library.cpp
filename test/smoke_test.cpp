@@ -133,6 +133,11 @@ void test_prime() {
     assert(is_prime(97) && !is_prime(91));
     auto spf = smallest_prime_factors(20);
     assert(spf[12] == 2 && spf[15] == 3 && spf[17] == 17);
+    // 大きな数向け (Miller-Rabin / Pollard's rho)
+    assert(is_prime_fast(998244353ULL) && !is_prime_fast(998244353ULL * 2));
+    auto ff = factorize_fast(1000000007LL * 998244353LL);
+    assert(ff.size() == 2 && ff[0].first == 998244353LL &&
+           ff[1].first == 1000000007LL);
     std::cout << "prime        OK\n";
 }
 

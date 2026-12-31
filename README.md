@@ -22,6 +22,7 @@ library.cpp/
 │   ├── modint.hpp            静的 modint（998244353 / 1000000007）
 │   ├── combination.hpp       二項係数（nCr / nPr / nHr）
 │   ├── prime.hpp             篩・素因数分解・約数列挙・素数判定
+│   │                         （+ Miller-Rabin / Pollard's rho の高速版）
 │   └── ext_gcd.hpp           拡張ユークリッド・mod 逆元・CRT
 ├── util/
 │   └── compress.hpp          座標圧縮
@@ -97,8 +98,57 @@ auto dist = d.shortest_path(s);
 
 ## テスト
 
+### ローカルのスモークテスト
+
+全ライブラリをまとめて動かす簡易テスト。
+
 ```bash
 g++ -std=c++20 -O2 -Wall -Wextra test/smoke_test.cpp -o smoke && ./smoke
 ```
 
-全ライブラリが C++20 で警告なくコンパイルでき、`smoke_test` が通ることを確認済みです。
+### online-judge-verify-helper による自動 verify
+
+[online-judge-verify-helper](https://github.com/online-judge-tools/verification-helper)
+（`oj-verify`）を使い、実際のジャッジ（Library Checker / AOJ）でライブラリを検証します。
+
+- 設定: `.verify-helper/config.toml`（C++20 でコンパイル）
+- CI: `.github/workflows/verify.yml`（push / PR で自動実行）
+- verify 用ファイル: `test/*.test.cpp`（先頭に `#define PROBLEM "<URL>"`）
+
+ローカルで実行する場合:
+
+```bash
+pip3 install online-judge-verify-helper
+oj-verify all        # 全 .test.cpp を verify
+oj-verify run test/union_find.test.cpp   # 個別
+```
+
+#### 自動生成ドキュメント
+
+verify 結果付きのドキュメントを GitHub Pages に公開します。
+
+- 公開先: <https://shikase-kyopro.github.io/library.cpp/>
+- 原稿設定: `.verify-helper/docs/`
+- ビルド・デプロイ: `.github/workflows/verify.yml`
+
+GitHub Pages の Source には **GitHub Actions** を使用します。`gh-pages` ブランチや Personal Access Token は不要です。
+
+#### verify 一覧
+
+| ライブラリ | verify 問題 |
+|---|---|
+| `union_find.hpp` | [Library Checker: Unionfind](https://judge.yosupo.jp/problem/unionfind) |
+| `fenwick_tree.hpp` | [Library Checker: Point Add Range Sum](https://judge.yosupo.jp/problem/point_add_range_sum) |
+| `segment_tree.hpp`（+ `modint.hpp`） | [Library Checker: Point Set Range Composite](https://judge.yosupo.jp/problem/point_set_range_composite) |
+| `lazy_segment_tree.hpp`（+ `modint.hpp`） | [Library Checker: Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) |
+| `sparse_table.hpp` | [Library Checker: Static RMQ](https://judge.yosupo.jp/problem/staticrmq) |
+| `dijkstra.hpp` | [Library Checker: Shortest Path](https://judge.yosupo.jp/problem/shortest_path) |
+| `prime.hpp`（factorize） | [Library Checker: Factorize](https://judge.yosupo.jp/problem/factorize) |
+| `prime.hpp`（sieve） | [Library Checker: Enumerate Primes](https://judge.yosupo.jp/problem/enumerate_primes) |
+| `ext_gcd.hpp` | [AOJ NTL_1_E: Extended Euclid Algorithm](https://onlinejudge.u-aizu.ac.jp/courses/library/6/NTL/1/NTL_1_E) |
+
+> `combination.hpp` と `util/compress.hpp` は対応する公開ジャッジ問題が乏しいため、
+> 現状は `test/smoke_test.cpp` のアサーションでのみ検証しています。
+
+AtCoder はテストケースが公開されていないため、oj-verify の直接の検証対象には使えません
+（Library Checker と AOJ が主な対象です）。
